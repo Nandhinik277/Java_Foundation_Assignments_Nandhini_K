@@ -1,5 +1,5 @@
 
-package Day_1_Set_1_Retail_Order_Desk.Task_5_Greedy_DP;
+package Day_1_Problem_Solving_Techniques.Day_1_Set_1_Tasks.Task_5_Greedy_DP;
 
 import java.util.ArrayList;
 import java.util.List;
