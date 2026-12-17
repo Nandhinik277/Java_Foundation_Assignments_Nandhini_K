@@ -1,5 +1,5 @@
 
-package Day_1_Problem_Solving_Techniques.Day_1_Set_1_Tasks.Task_1_Searching;
+package Day_1_Problem_Solving_Techniques.Day_1_Set_1_Retail_Order_Desk.Task_1_Searching;
 
 import java.io.File;
 import java.util.ArrayList;

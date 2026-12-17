@@ -1,5 +1,5 @@
 
-package Day_1_Problem_Solving_Techniques.Day_1_Set_1_Tasks.Task_2_Sorting;
+package Day_1_Problem_Solving_Techniques.Day_1_Set_1_Retail_Order_Desk.Task_2_Sorting;
 
 import java.io.File;
 import java.io.FileNotFoundException;
