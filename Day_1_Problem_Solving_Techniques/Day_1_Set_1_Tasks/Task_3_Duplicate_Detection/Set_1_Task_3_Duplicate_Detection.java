@@ -1,5 +1,5 @@
 
-package Day_1_Set_1_Retail_Order_Desk.Task_3_Duplicate_Detection;
+package Day_1_Problem_Solving_Techniques.Day_1_Set_1_Tasks.Task_3_Duplicate_Detection;
 
 import java.io.File;
 import java.io.FileNotFoundException;

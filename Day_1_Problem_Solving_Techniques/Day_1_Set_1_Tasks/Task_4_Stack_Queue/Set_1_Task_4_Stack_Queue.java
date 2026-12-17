@@ -1,5 +1,5 @@
 
-package Day_1_Set_1_Retail_Order_Desk.Task_4_Stack_Queue;
+package Day_1_Problem_Solving_Techniques.Day_1_Set_1_Tasks.Task_4_Stack_Queue;
 
 import java.util.*;
 
