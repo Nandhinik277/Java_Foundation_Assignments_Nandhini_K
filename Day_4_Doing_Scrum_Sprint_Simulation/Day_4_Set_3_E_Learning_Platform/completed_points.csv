@@ -1,0 +1,7 @@
+story_id,story_name,story_points,completion_percentage
+EL-01,Student Login and Authentication,5,100
+EL-02,Browse Courses,5,100
+EL-03,Enroll Course,8,100
+EL-04,Track Learning Progress,5,80
+EL-05,Online Assessments,5,0
+EL-06,View Completion Status,2,100
