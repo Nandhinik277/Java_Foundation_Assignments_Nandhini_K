@@ -1,130 +1,104 @@
+# Task 1 – Normalisation and ER Diagram
 
-# Day 5 – Databases, Normalisation and Data Definition
+## 1. Original Spreadsheet Structure
 
-## Set 1 – Retail Inventory Management
+The retailer originally maintained all inventory information in a single spreadsheet containing the following columns:
 
-### Task 1 – Normalisation to 3NF and ER Diagram
+- SKU
+- Product Name
+- Category
+- Supplier Name
+- Supplier Phone
+- Warehouse
+- Quantity
+- Reorder Level
 
-### 1. Introduction
+This structure stores product, supplier, category, warehouse and inventory information together. It creates data redundancy and makes database maintenance difficult.
 
-The retailer originally maintains inventory details in a single spreadsheet containing SKU, product name, category, supplier name, supplier phone, warehouse, quantity and reorder level.
+## 2. Functional Dependencies
 
-Storing all information in one table creates data redundancy and insertion, update and deletion anomalies.
-
-To solve these problems, the spreadsheet is decomposed into five related tables.
-
-### 2. Original Table
-
-**RETAIL_INVENTORY**
-
-| SKU  | Product Name | Category    | Supplier Name | Supplier Phone | Warehouse   | Quantity | Reorder Level |
-| ---- | ------------ | ----------- | ------------- | -------------- | ----------- | -------- | ------------- |
-| P101 | Laptop       | Electronics | ABC Suppliers | 9876543210     | Warehouse A | 50       | 10            |
-| P102 | Mouse        | Accessories | XYZ Traders   | 9876543211     | Warehouse A | 100      | 20            |
-| P101 | Laptop       | Electronics | ABC Suppliers | 9876543210     | Warehouse B | 30       | 5             |
-
-The combination of SKU and Warehouse identifies each inventory record.
-
-### 3. Functional Dependencies
+The following functional dependencies are identified:
 
 - SKU → Product Name, Category, Supplier
-- Supplier ID → Supplier Name, Supplier Phone
-- Category ID → Category Name
-- Warehouse ID → Warehouse Name
-- (SKU, Warehouse ID) → Quantity, Reorder Level
+- Supplier Name → Supplier Phone
+- Category → Category Name
+- Warehouse → Warehouse Name, Location
+- (SKU, Warehouse) → Quantity, Reorder Level
 
-The composite key of the original inventory records is (SKU, Warehouse).
+These dependencies help identify the separate entities and their relationships.
 
-### 4. Anomalies in the Original Table
+## 3. Normalisation Process
 
-**Insertion Anomaly**
+### First Normal Form (1NF)
 
-- A new supplier cannot be stored until a product is associated with that supplier.
-- A new warehouse cannot be recorded independently without an inventory entry.
+The original spreadsheet is converted into 1NF by ensuring:
 
-**Update Anomaly**
+- Every column contains a single atomic value.
+- Each row represents one product's stock record at a warehouse.
+- No repeating groups or multiple values are stored in a single cell.
+- The combination of SKU and Warehouse uniquely identifies an inventory record.
 
-- If a supplier changes their phone number, every row containing that supplier must be updated.
-- Missing an update can result in inconsistent supplier information.
+### Second Normal Form (2NF)
 
-**Deletion Anomaly**
+To achieve 2NF:
 
-- Deleting the last product associated with a supplier may also remove the only stored information about that supplier.
-- Deleting the last inventory record for a warehouse may remove its only recorded details.
+- Product details are separated from inventory quantities.
+- Product information depends on SKU.
+- Inventory quantity and reorder level depend on the complete composite key (SKU, Warehouse).
 
-### 5. Normalisation Process
+This removes partial dependencies on parts of the composite key.
 
-**First Normal Form (1NF)**
+### Third Normal Form (3NF)
 
-- Store only atomic values in each column.
-- Remove repeating groups.
-- Ensure every row is uniquely identifiable.
-- Use SKU and Warehouse as the composite key.
+To achieve 3NF, transitive dependencies are removed by separating supplier, category and warehouse information.
 
-**Second Normal Form (2NF)**
+The final database contains five tables:
 
-- Remove partial dependencies on the composite key.
-- Product details depend on SKU, not on the complete composite key.
-- Quantity and reorder level depend on both SKU and Warehouse.
+1. **Suppliers:** Stores supplier ID, supplier name and supplier phone.
+2. **Categories:** Stores category ID and category name.
+3. **Warehouses:** Stores warehouse ID, warehouse name and location.
+4. **Products:** Stores SKU, product name, category ID, supplier ID and discontinued status.
+5. **Inventory:** Stores SKU, warehouse ID, quantity and reorder level.
 
-**Third Normal Form (3NF)**
+Non-key attributes depend on the key, the whole key and nothing but the key.
 
-- Remove transitive dependencies.
-- Store supplier information separately.
-- Store category information separately.
-- Store warehouse information separately.
-- Keep inventory quantities in a separate table linked to products and warehouses.
+## 4. Anomalies in the Original Spreadsheet
 
-### 6. Final Normalised Tables
+### Insert Anomaly
 
-**1. SUPPLIER**
+- A new supplier cannot be stored without entering a product record.
+- A new category or warehouse cannot be maintained independently.
+- Supplier information must be repeated when adding multiple products.
 
-- supplier_id (Primary Key)
-- supplier_name
-- supplier_phone
+### Update Anomaly
 
-**2. CATEGORY**
+- If a supplier changes their phone number, every spreadsheet row containing that supplier must be updated.
+- Missing an update can result in inconsistent supplier contact information.
 
-- category_id (Primary Key)
-- category_name
+### Delete Anomaly
 
-**3. WAREHOUSE**
+- Deleting the only product associated with a supplier may accidentally remove the supplier's contact information.
+- Deleting the last product in a category may remove the only record of that category.
 
-- warehouse_id (Primary Key)
-- warehouse_name
+## 5. Final 3NF Table Structure
 
-**4. PRODUCT**
+| Table | Primary Key | Foreign Keys |
+|---|---|---|
+| suppliers | supplier_id | None |
+| categories | category_id | None |
+| warehouses | warehouse_id | None |
+| products | sku | category_id, supplier_id |
+| inventory | sku, warehouse_id | sku, warehouse_id |
 
-- sku (Primary Key)
-- product_name
-- category_id (Foreign Key)
-- supplier_id (Foreign Key)
-
-**5. INVENTORY**
-
-- sku (Primary Key, Foreign Key)
-- warehouse_id (Primary Key, Foreign Key)
-- quantity
-- reorder_level
-
-The composite primary key of INVENTORY is (sku, warehouse_id).
-
-### 7. ER Diagram Relationships
+## 6. Relationships
 
 - One supplier can supply many products.
 - One category can contain many products.
 - One product can have inventory records in multiple warehouses.
 - One warehouse can store multiple products.
 
-**Relationships:**
+The inventory table uses a composite primary key consisting of SKU and warehouse_id to prevent duplicate stock records for the same product in the same warehouse.
 
-- SUPPLIER (1) → (M) PRODUCT
-- CATEGORY (1) → (M) PRODUCT
-- PRODUCT (1) → (M) INVENTORY
-- WAREHOUSE (1) → (M) INVENTORY
+## 7. Conclusion
 
-### 8. Conclusion
-
-The original spreadsheet has been decomposed into five related tables following 3NF principles.
-
-This design reduces data redundancy, prevents insertion, update and deletion anomalies, and maintains data consistency through primary and foreign key relationships.
+The original spreadsheet was decomposed into five related tables to achieve Third Normal Form (3NF). This design reduces redundant data, prevents insertion, update and deletion anomalies, maintains referential integrity and makes inventory management easier.
