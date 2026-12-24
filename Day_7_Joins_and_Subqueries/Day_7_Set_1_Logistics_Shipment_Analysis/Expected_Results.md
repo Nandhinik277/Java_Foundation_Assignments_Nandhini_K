@@ -1,142 +1,171 @@
 # Day 7 – Set 1: Logistics Shipment Analysis
 
-## Database
-`logistics_shipment_db`
+## Database Details
 
-## Business Scenario
-A logistics company analyses shipments across hubs, carriers, customers and delivery events.
+**Database:** `logistics_shipment_db`
 
-This assignment demonstrates INNER JOIN, LEFT JOIN, RIGHT JOIN, SELF JOIN, IN, EXISTS, ANY, ALL and nested subqueries.
+**Tables:**
+- hubs
+- carriers
+- customers
+- employees
+- shipments
+- delivery_events
+
+**Sample Data:**
+- 5 hubs
+- 3 carriers
+- 5 customers
+- 5 employees
+- 12 shipments
+- 14 delivery events
 
 ---
 
-## Query 1 – Shipments Delayed by More Than Two Days
+## Query 1 – Delayed Shipments
 
-**Purpose:** Identifies shipments delivered more than two days after their expected delivery date.
+**Purpose:** Finds shipments delivered more than two days after the promised delivery date.
 
-**Expected result:** Shipments 1, 3, 5, 9, 12 and 17.
+**Expected output:** 6 records.
 
-The output includes carrier names, customer names, destination hubs and delay duration.
+| Shipment ID | Carrier | Delay |
+|---:|---|---:|
+| 3 | Delhivery Services | 5 days |
+| 9 | BlueDart Logistics | 5 days |
+| 1 | BlueDart Logistics | 4 days |
+| 7 | DTDC Express | 4 days |
+| 5 | DTDC Express | 3 days |
+| 11 | Delhivery Services | 3 days |
 
-## Query 2 – Hubs with No Outbound Shipments
+## Query 2 – Hubs Without Outbound Shipments
 
-**Purpose:** Identifies hubs that have not dispatched any shipments.
+**Purpose:** Identifies hubs that have no shipments originating from them.
 
-**Expected result:**
+**Expected output:** 1 record.
 
-| Hub ID | Hub name |
-|---:|---|
-| 6 | Tirunelveli Hub |
+| Hub ID | Hub Name | City |
+|---:|---|---|
+| 5 | Mumbai Hub | Mumbai |
 
-## Query 3 – Employees and Their Supervisors
+## Query 3 – Employees and Supervisors
 
-**Purpose:** Displays employees and their reporting supervisors.
+**Purpose:** Displays employees with their respective supervisors.
 
-**Expected result:** Eight employee records.
+**Expected output:** 5 records.
 
-Ravi Kumar has no supervisor. Suresh B and Anand P report to Ravi Kumar. Other employees are connected to their respective supervisors.
+| Employee | Designation | Supervisor |
+|---|---|---|
+| Ramesh Kumar | Regional Manager | No Supervisor |
+| Suresh Babu | Hub Manager | Ramesh Kumar |
+| Meena Devi | Shipment Coordinator | Suresh Babu |
+| Vijay Anand | Delivery Supervisor | Suresh Babu |
+| Anitha Raj | Operations Executive | Ramesh Kumar |
 
-## Query 4 – Customers Who Shipped to Every Hub
+## Query 4 – Complete Shipment Information
 
-**Purpose:** Identifies customers who have shipped to all six destination hubs.
+**Purpose:** Retrieves customer, carrier, origin hub, destination hub and shipping cost.
 
-**Expected result:**
+**Expected output:** 12 records, one for each shipment.
 
-| Customer ID | Customer name |
+## Query 5 – Customers Who Shipped to Mumbai
+
+**Purpose:** Uses IN to find customers who have shipped to Mumbai Hub.
+
+**Expected output:** 1 record.
+
+| Customer ID | Customer Name |
 |---:|---|
 | 1 | Arun Kumar |
 
-## Query 5 – Customers Who Have Shipped
+## Query 6 – Customers Who Shipped to Every Hub
 
-**Purpose:** Finds customers with at least one shipment using EXISTS.
+**Purpose:** Uses nested NOT EXISTS to identify customers who have shipped to all five destination hubs.
 
-**Expected result:** Seven customers, excluding Meena R.
+**Expected output:** 1 record.
 
-## Query 6 – Shipments Costing More Than ANY Shipment from Hub 1
+| Customer ID | Customer Name |
+|---:|---|
+| 1 | Arun Kumar |
 
-**Purpose:** Identifies shipments whose cost exceeds at least one shipping cost originating from Hub 1.
+## Query 7 – Carriers with Above-average Delivery Delay
 
-**Expected result:** Shipments satisfying the ANY comparison, displayed in descending shipping-cost order.
+**Purpose:** Compares each carrier's average delivery delay with the overall average delay.
 
-## Query 7 – Shipments Costing More Than ALL Shipments from Hub 2
+**Expected output:** 2 records.
 
-**Purpose:** Identifies shipments whose cost exceeds every shipping cost originating from Hub 2.
-
-**Expected result:** Only shipments with costs greater than the maximum cost originating from Hub 2.
-
-## Query 8 – Carriers with Above-average Delivery Delay
-
-**Purpose:** Compares each carrier's average delivery delay against the overall average delay.
-
-**Expected result:** Carrier names and average delay values for carriers whose average delay is above the overall average.
-
-Undelivered shipments are excluded from the delay calculation.
-
-## Query 9 – Shipment Count and Average Shipping Cost per Hub
-
-**Purpose:** Calculates the number of outbound shipments and average shipping cost for each hub.
-
-**Expected result:** One row for each hub with outbound shipments. Tirunelveli Hub is excluded because it has no outbound shipments.
-
-## Query 10 – Shipment Delivery Event History
-
-**Purpose:** Displays shipment details and their associated delivery events.
-
-**Expected result:** Includes shipment, customer, carrier, event description, event location and event date.
-
-Shipments without delivery events are retained through LEFT JOIN.
-
-## Additional RIGHT JOIN Demonstration
-
-**Purpose:** Displays all carriers and their matching shipments.
-
-**Expected result:** Four carrier groups, with matching shipment details.
-
-## Subquery-to-Join Rewriting
-
-### Rewrite 1 – Customers Without Shipments
-
-Both NOT EXISTS and LEFT JOIN with IS NULL return Meena R.
-
-### Rewrite 2 – Shipments Above Average Cost
-
-Both the scalar subquery and CROSS JOIN with a derived table return the same shipments whose shipping cost exceeds the overall average.
-
-The scalar subquery is concise, while the derived-table approach makes the calculated average explicit.
-
-## Nested Subquery – Second-highest Shipping Cost per Hub
-
-**Purpose:** Finds the second-highest distinct shipping cost for every hub with outbound shipments.
-
-**Expected result:**
-
-| Hub | Second-highest cost |
+| Carrier | Average Delay |
 |---|---:|
-| Chennai Central Hub | 850.00 |
-| Coimbatore Hub | 950.00 |
-| Bangalore Hub | 1000.00 |
-| Salem Hub | 450.00 |
-| Madurai Hub | 500.00 |
+| BlueDart Logistics | 3.00 days |
+| Delhivery Services | 3.00 days |
 
-The Tirunelveli Hub is excluded because it has no outbound shipments.
+**Overall average delivery delay:** 2.36 days (approximately).
+
+## Query 8 – Shipments More Expensive Than at Least One Coimbatore Shipment
+
+**Purpose:** Uses ANY to compare shipping costs against the costs of shipments originating from Coimbatore Hub.
+
+**Expected output:** 10 records.
+
+The query returns shipments with a shipping cost greater than at least one of these values: ₹700, ₹1,000 and ₹1,100.
+
+The minimum qualifying cost is greater than ₹700.
+
+## Query 9 – Customers with Delivery Events
+
+**Purpose:** Uses EXISTS to find customers who have at least one recorded delivery event.
+
+**Expected output:** 5 records.
+
+All five sample customers have delivery events.
+
+## Query 10 – Second-highest Shipping Cost per Hub
+
+**Purpose:** Uses nested correlated subqueries to calculate the second-highest distinct shipping cost for each origin hub.
+
+**Expected output:** 4 records.
+
+| Hub | Second-highest shipping cost |
+|---|---:|
+| Chennai Central Hub | ₹1,200.00 |
+| Coimbatore Hub | ₹1,000.00 |
+| Bangalore Hub | ₹900.00 |
+| Hyderabad Hub | ₹800.00 |
+
+Mumbai is excluded because it has no outbound shipments.
+
+## Query 11 – IN Subquery Rewritten as INNER JOIN
+
+**Purpose:** Rewrites Query 5 using INNER JOIN.
+
+**Expected output:** 1 record – Arun Kumar.
+
+The result is equivalent to Query 5.
+
+## Query 12 – EXISTS Rewritten as INNER JOIN
+
+**Purpose:** Rewrites Query 9 using INNER JOIN and DISTINCT.
+
+**Expected output:** 5 records – all five customers.
+
+The result is equivalent to Query 9.
+
+---
 
 ## SQL Concepts Demonstrated
 
 - INNER JOIN
 - LEFT JOIN
-- RIGHT JOIN
 - SELF JOIN
-- IN subquery
-- EXISTS and NOT EXISTS
+- IN and EXISTS
+- NOT EXISTS
 - ANY and ALL
-- Correlated subqueries
 - Nested subqueries
-- GROUP BY and HAVING
-- Aggregate functions
+- Correlated subqueries
 - DATEDIFF()
-- CROSS JOIN
-- Query rewriting and performance comparison
+- GROUP BY and HAVING
+- DISTINCT
+- Subquery-to-join rewriting
 
 ## Conclusion
 
-This assignment demonstrates how joins and subqueries can be used to solve real-world logistics reporting problems. It also explains how different SQL approaches can retrieve equivalent results and how indexes and execution plans help improve query performance.
+The assignment demonstrates how advanced joins and subqueries can solve logistics reporting problems, identify shipment delays, compare carrier performance, analyse customer shipment destinations and calculate hub-wise shipping costs.
