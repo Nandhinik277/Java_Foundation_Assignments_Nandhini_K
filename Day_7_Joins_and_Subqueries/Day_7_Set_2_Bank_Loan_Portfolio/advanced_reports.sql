@@ -77,15 +77,16 @@ INNER JOIN loans l
     ON c.customer_id = l.customer_id
 GROUP BY c.customer_id, c.customer_name, l.branch_id
 HAVING SUM(l.principal_amount) > (
-    SELECT AVG(customer_exposure)
+    SELECT AVG(x.customer_exposure)
     FROM (
         SELECT
+            branch_id,
             customer_id,
             SUM(principal_amount) AS customer_exposure
         FROM loans
-        WHERE branch_id = l.branch_id
-        GROUP BY customer_id
-    ) AS branch_exposure
+        GROUP BY branch_id, customer_id
+    ) AS x
+    WHERE x.branch_id = l.branch_id
 );
 
 
@@ -183,18 +184,33 @@ HAVING MAX(l.principal_amount) > (
     ) AS branch_statistics
 );
 
-
 -- Query 10: Branch-wise loan and repayment summary
 
+WITH loan_summary AS (
+    SELECT
+        branch_id,
+        COUNT(*) AS total_loans,
+        SUM(principal_amount) AS total_loan_amount
+    FROM loans
+    GROUP BY branch_id
+),
+repayment_summary AS (
+    SELECT
+        l.branch_id,
+        SUM(r.amount) AS total_repayments
+    FROM loans l
+    INNER JOIN repayments r
+        ON l.loan_id = r.loan_id
+    GROUP BY l.branch_id
+)
 SELECT
     b.branch_name,
-    COUNT(DISTINCT l.loan_id) AS total_loans,
-    SUM(l.principal_amount) AS total_loan_amount,
-    COALESCE(SUM(r.amount), 0) AS total_repayments
+    COALESCE(ls.total_loans, 0) AS total_loans,
+    COALESCE(ls.total_loan_amount, 0) AS total_loan_amount,
+    COALESCE(rs.total_repayments, 0) AS total_repayments
 FROM branches b
-LEFT JOIN loans l
-    ON b.branch_id = l.branch_id
-LEFT JOIN repayments r
-    ON l.loan_id = r.loan_id
-GROUP BY b.branch_id, b.branch_name
+LEFT JOIN loan_summary ls
+    ON b.branch_id = ls.branch_id
+LEFT JOIN repayment_summary rs
+    ON b.branch_id = rs.branch_id
 ORDER BY total_loan_amount DESC;
