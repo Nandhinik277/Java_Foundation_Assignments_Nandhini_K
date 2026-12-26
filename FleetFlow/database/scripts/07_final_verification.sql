@@ -1,0 +1,44 @@
+USE FleetFlowDB;
+
+-- 1. Verify all tables
+SHOW TABLES;
+
+-- 2. Verify record counts
+SELECT 'Branche' AS TableName, COUNT(*) AS TotalRecords FROM Branche
+UNION ALL
+SELECT 'Vehicle', COUNT(*) FROM Vehicle
+UNION ALL
+SELECT 'Customer', COUNT(*) FROM Customer
+UNION ALL
+SELECT 'Rental', COUNT(*) FROM Rental
+UNION ALL
+SELECT 'MaintenanceLog', COUNT(*) FROM MaintenanceLog
+UNION ALL
+SELECT 'Invoice', COUNT(*) FROM Invoice;
+
+-- 3. Verify primary keys and foreign keys
+SELECT
+    TABLE_NAME,
+    CONSTRAINT_NAME,
+    CONSTRAINT_TYPE
+FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS
+WHERE CONSTRAINT_SCHEMA = 'FleetFlowDB'
+ORDER BY TABLE_NAME, CONSTRAINT_TYPE;
+
+-- 4. Verify unique constraints
+SELECT
+    TABLE_NAME,
+    INDEX_NAME,
+    COLUMN_NAME
+FROM INFORMATION_SCHEMA.STATISTICS
+WHERE TABLE_SCHEMA = 'FleetFlowDB'
+AND NON_UNIQUE = 0
+ORDER BY TABLE_NAME;
+
+-- 5. Verify CHECK constraints
+SELECT
+    TABLE_NAME,
+    CONSTRAINT_NAME,
+    CHECK_CLAUSE
+FROM INFORMATION_SCHEMA.CHECK_CONSTRAINTS
+WHERE CONSTRAINT_SCHEMA = 'FleetFlowDB';
