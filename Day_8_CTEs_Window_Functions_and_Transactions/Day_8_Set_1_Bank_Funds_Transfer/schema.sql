@@ -22,9 +22,14 @@ CREATE TABLE bank_transactions (
     amount DECIMAL(12,2) NOT NULL,
     balance_after DECIMAL(12,2) NOT NULL,
     description VARCHAR(255),
-    FOREIGN KEY (account_id) REFERENCES accounts(account_id),
-    CHECK (amount > 0),
-    CHECK (balance_after >= 0)
+    CONSTRAINT fk_transaction_account
+        FOREIGN KEY (account_id)
+        REFERENCES accounts(account_id),
+    CHECK (amount > 0)
 ) ENGINE = InnoDB;
 
 SHOW TABLES;
+
+DESCRIBE accounts;
+
+DESCRIBE bank_transactions;
