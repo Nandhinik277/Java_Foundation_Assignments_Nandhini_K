@@ -6,8 +6,8 @@ INSERT INTO accounts
 VALUES
 (1001, 'Arun', 20000.00, 'ACTIVE'),
 (1002, 'Priya', 10000.00, 'ACTIVE'),
-(1003, 'Karthik', 15000.00, 'FROZEN'),
-(9000, 'Bank Fee Account', 0.00, 'ACTIVE');
+(1003, 'Rahul', 5000.00, 'ACTIVE'),
+(1004, 'Divya', 15000.00, 'FROZEN'),
+(1005, 'Karthik', 1000.00, 'ACTIVE');
 
-SELECT * FROM accounts
-ORDER BY account_id;
+SELECT * FROM accounts;
