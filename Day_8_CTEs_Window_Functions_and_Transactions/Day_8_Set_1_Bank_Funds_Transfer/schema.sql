@@ -3,6 +3,9 @@ CREATE DATABASE IF NOT EXISTS Day8_BankFundsTransferDB;
 
 USE Day8_BankFundsTransferDB;
 
+DROP TABLE IF EXISTS bank_transactions;
+DROP TABLE IF EXISTS accounts;
+
 CREATE TABLE accounts (
     account_id INT PRIMARY KEY,
     customer_name VARCHAR(100) NOT NULL,
@@ -20,7 +23,8 @@ CREATE TABLE bank_transactions (
     balance_after DECIMAL(12,2) NOT NULL,
     description VARCHAR(255),
     FOREIGN KEY (account_id) REFERENCES accounts(account_id),
-    CHECK (amount > 0)
+    CHECK (amount > 0),
+    CHECK (balance_after >= 0)
 ) ENGINE = InnoDB;
 
 SHOW TABLES;
